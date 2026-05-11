@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9492ee9345d78a9bfc26336d7beeab44 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>5</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>4</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>08/05/2026</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>09/05/2026</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>10/05/2026</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahua</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Purépecha</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Otomí</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Triquis</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Wixárika</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 08/05/2026 a 10/05/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        10
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_9492ee9345d78a9bfc26336d7beeab44" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9492ee9345d78a9bfc26336d7beeab44 = L.map(
+                "map_9492ee9345d78a9bfc26336d7beeab44",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_218d13fd751e811bc0a33b226a95330a = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_218d13fd751e811bc0a33b226a95330a.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_7adb4396f2aa892c826be3c504434c17 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_7adb4396f2aa892c826be3c504434c17.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_6ee0916ba16ce00ecf14434c6c650031 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_6ee0916ba16ce00ecf14434c6c650031.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_9f64211c6dbc27ce0df5cf11b9709b4d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_9f64211c6dbc27ce0df5cf11b9709b4d.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_0df1d94213f75dfef2f4399e9a6a90e1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_0df1d94213f75dfef2f4399e9a6a90e1.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_c9ae46d4c804009d1776db0d8517793a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_c9ae46d4c804009d1776db0d8517793a.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_6f84c824c6c863930dc903154bce280a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_34132094fcdc84ebd3c9e27adc3e4b86 = L.circleMarker(
+                [18.4949824, -97.2744704],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6f84c824c6c863930dc903154bce280a);
+        
+    
+        var popup_97a12e6b41bc8973e692ebc33f3f2a14 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0d61dc2d1ad35c726ac31b5af7ce9f68 = $(`<div id="html_0d61dc2d1ad35c726ac31b5af7ce9f68" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Habitantes de Necoxcalco levantan bloqueos tras compromisos de seguridad y obras</strong><br>                 <small><strong>📌Lugar:</strong> San Antonio Cañada, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Nahua</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 08/05/2026</small><br>                 <p style="font-size:11px;">                     Después de tres días de bloqueos carreteros y manifestaciones en la junta auxiliar de San Esteban Necoxcalco                 </p>                 <a href='https://municipiospuebla.mx/nota/san-antonio-canada/habitantes-de-necoxcalco-levantan-bloqueos-tras-compromisos-de-seguridad-y-obras' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_97a12e6b41bc8973e692ebc33f3f2a14.setContent(html_0d61dc2d1ad35c726ac31b5af7ce9f68);
+            
+        
+
+        circle_marker_34132094fcdc84ebd3c9e27adc3e4b86.bindPopup(popup_97a12e6b41bc8973e692ebc33f3f2a14)
+        ;
+
+        
+    
+    
+            circle_marker_34132094fcdc84ebd3c9e27adc3e4b86.bindTooltip(
+                `<div>
+                     Nahua - Habitantes de Necoxcalco levantan bloqueos tras compromisos de seguridad y obras
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a95fe2eb43db1ba6d87a0ca9d04f193 = L.circleMarker(
+                [24.7633, -107.6979734],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6f84c824c6c863930dc903154bce280a);
+        
+    
+        var popup_92017cfa7c0b9c6a99e57e2373499429 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c1fa07e079613b99511b06e02bffdc7a = $(`<div id="html_c1fa07e079613b99511b06e02bffdc7a" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Sinaloa: Plan de Justicia de Claudia Sheinbaum atenderá a jornaleros de Villa Juárez, Navolato</strong><br>                 <small><strong>📌Lugar:</strong> Navolato, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Triquis</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 09/05/2026</small><br>                 <p style="font-size:11px;">                     Los jornaleros agrícolas de la sindicatura de Villa Benito Juárez                 </p>                 <a href='https://www.debate.com.mx/sinaloa/culiacan/sinaloa-plan-de-justicia-de-claudia-sheinbaum-atendera-a-jornaleros-de-villa-juarez-navolato-20260509-0070.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_92017cfa7c0b9c6a99e57e2373499429.setContent(html_c1fa07e079613b99511b06e02bffdc7a);
+            
+        
+
+        circle_marker_8a95fe2eb43db1ba6d87a0ca9d04f193.bindPopup(popup_92017cfa7c0b9c6a99e57e2373499429)
+        ;
+
+        
+    
+    
+            circle_marker_8a95fe2eb43db1ba6d87a0ca9d04f193.bindTooltip(
+                `<div>
+                     Triquis - Sinaloa: Plan de Justicia de Claudia Sheinbaum atenderá a jornaleros de Villa Juárez, Navolato
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ca10c6479c3cee9f97fcac5737cf837 = L.circleMarker(
+                [20.5813925, -87.1190365],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6f84c824c6c863930dc903154bce280a);
+        
+    
+        var popup_56f77f0de5f539c46c5af7c639b80e1e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ff1c6798ef1c1489e81ae4b0a82236d7 = $(`<div id="html_ff1c6798ef1c1489e81ae4b0a82236d7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Grupo Xcaret niega «amenazas o instrucción alguna» de Sheinbaum</strong><br>                 <small><strong>📌Lugar:</strong> Xcaret, Quintana Roo</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 10/05/2026</small><br>                 <p style="font-size:11px;">                     empresa mexicana propietaria del parque temático natural de la Riviera Maya                 </p>                 <a href='https://heraldodepuebla.com/2026/05/09/xcaret-niega-amenazas-o-instruccion-alguna-de-sheinbaum/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_56f77f0de5f539c46c5af7c639b80e1e.setContent(html_ff1c6798ef1c1489e81ae4b0a82236d7);
+            
+        
+
+        circle_marker_9ca10c6479c3cee9f97fcac5737cf837.bindPopup(popup_56f77f0de5f539c46c5af7c639b80e1e)
+        ;
+
+        
+    
+    
+            circle_marker_9ca10c6479c3cee9f97fcac5737cf837.bindTooltip(
+                `<div>
+                     Mayas - Grupo Xcaret niega «amenazas o instrucción alguna» de Sheinbaum
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f5c0310d0abf7cd056670f3bd0b92757 = L.circleMarker(
+                [21.2435015, -98.7968696],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6f84c824c6c863930dc903154bce280a);
+        
+    
+        var popup_db610cc6f6619164d945d2d4913abbd3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9dc4aaec40d33494a765deafd839e621 = $(`<div id="html_9dc4aaec40d33494a765deafd839e621" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Desorden comercial pone en jaque a Tamazunchale: Canaco</strong><br>                 <small><strong>📌Lugar:</strong> Tamazunchale, San Luis Potosí</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 10/05/2026</small><br>                 <p style="font-size:11px;">                     Entrevistado en la Capital potosina, el líder empresarial huasteco                 </p>                 <a href='https://oem.com.mx/elsoldesanluis/local/desorden-comercial-pone-en-jaque-a-tamazunchale-canaco-29892999' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_db610cc6f6619164d945d2d4913abbd3.setContent(html_9dc4aaec40d33494a765deafd839e621);
+            
+        
+
+        circle_marker_f5c0310d0abf7cd056670f3bd0b92757.bindPopup(popup_db610cc6f6619164d945d2d4913abbd3)
+        ;
+
+        
+    
+    
+            circle_marker_f5c0310d0abf7cd056670f3bd0b92757.bindTooltip(
+                `<div>
+                     Wixárika - Desorden comercial pone en jaque a Tamazunchale: Canaco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_6f84c824c6c863930dc903154bce280a.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_5c3ce2f402779df2d04412cbb6af890c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b4995998568a838a2f90c8162c18f3a5 = L.circleMarker(
+                [19.994722, -99.369444],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5c3ce2f402779df2d04412cbb6af890c);
+        
+    
+        var popup_90871f7af7e34224b6b09c33d8afce88 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3eb03c0e04226f4366da9f01dce27bf = $(`<div id="html_c3eb03c0e04226f4366da9f01dce27bf" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Tren México-Querétaro: Comunidad de San Ildefonso acusa trabas que frenan consulta indígena</strong><br>                 <small><strong>📌Lugar:</strong> San Ildefonso Chantepec, Hidalgo</small><br>                 <small><strong>👥Pueblo:</strong> Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 08/05/2026</small><br>                 <p style="font-size:11px;">                     La comunidad originaria de San Ildefonso acusó que instituciones del gobierno de México                 </p>                 <a href='https://oem.com.mx/elsoldehidalgo/local/tren-mexico-queretaro-comunidad-de-san-ildefonso-acusa-trabas-que-frenan-consulta-indigena-29857538' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_90871f7af7e34224b6b09c33d8afce88.setContent(html_c3eb03c0e04226f4366da9f01dce27bf);
+            
+        
+
+        circle_marker_b4995998568a838a2f90c8162c18f3a5.bindPopup(popup_90871f7af7e34224b6b09c33d8afce88)
+        ;
+
+        
+    
+    
+            circle_marker_b4995998568a838a2f90c8162c18f3a5.bindTooltip(
+                `<div>
+                     Otomí - Tren México-Querétaro: Comunidad de San Ildefonso acusa trabas que frenan consulta indígena
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_5c3ce2f402779df2d04412cbb6af890c.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_d5176030403e5a49d9aa9fb564b0e525 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_d5176030403e5a49d9aa9fb564b0e525.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var feature_group_2e6d8f4eabb7c481f536ede3ca8efb05 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_31ecaf831a8a8e2bae29ecb7f1028d33 = L.circleMarker(
+                [19.8458767, -102.0933206],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e6d8f4eabb7c481f536ede3ca8efb05);
+        
+    
+        var popup_51ca48634ba9b881dc22384207cb6e1b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_43d6dcc9015359924e7a2a68fe9c28b4 = $(`<div id="html_43d6dcc9015359924e7a2a68fe9c28b4" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Acusan a policías de apoyar al CJNG en ataque contra indígenas en Michoacán</strong><br>                 <small><strong>📌Lugar:</strong> Acachuén, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 08/05/2026</small><br>                 <p style="font-size:11px;">                     Habitantes de la denunciaron que elementos de la Policía Municipal de Chilchota participaron junto a sicarios del Cártel...                 </p>                 <a href='https://quintafuerza.mx/mexico/acusan-a-policias-de-apoyar-al-cjng-en-ataque-contra-indigenas-en-michoacan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_51ca48634ba9b881dc22384207cb6e1b.setContent(html_43d6dcc9015359924e7a2a68fe9c28b4);
+            
+        
+
+        circle_marker_31ecaf831a8a8e2bae29ecb7f1028d33.bindPopup(popup_51ca48634ba9b881dc22384207cb6e1b)
+        ;
+
+        
+    
+    
+            circle_marker_31ecaf831a8a8e2bae29ecb7f1028d33.bindTooltip(
+                `<div>
+                     Purépecha - Acusan a policías de apoyar al CJNG en ataque contra indígenas en Michoacán
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6184231751545ee81493a9d9609b1bfd = L.circleMarker(
+                [17.511111, -99.116111],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e6d8f4eabb7c481f536ede3ca8efb05);
+        
+    
+        var popup_59d55d883650352e1772ac6d2ca62c8b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0b58fc7af38e6252b59c73d9a182c6d9 = $(`<div id="html_0b58fc7af38e6252b59c73d9a182c6d9" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Cierran vecinos de 16 comunidades de Chilapa la carretera a Hueycantenango; exigen seguridad</strong><br>                 <small><strong>📌Lugar:</strong> Xicotlan, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahua</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 08/05/2026</small><br>                 <p style="font-size:11px;">                     En una carta a la presidenta Claudia Sheinbaum y a la gobernadora Evelyn Salgado, piden la intervención del Ejército                 </p>                 <a href='https://suracapulco.mx/cierran-vecinos-de-16-comunidades-de-chilapa-la-carretera-a-hueycantenango-exigen-seguridad/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_59d55d883650352e1772ac6d2ca62c8b.setContent(html_0b58fc7af38e6252b59c73d9a182c6d9);
+            
+        
+
+        circle_marker_6184231751545ee81493a9d9609b1bfd.bindPopup(popup_59d55d883650352e1772ac6d2ca62c8b)
+        ;
+
+        
+    
+    
+            circle_marker_6184231751545ee81493a9d9609b1bfd.bindTooltip(
+                `<div>
+                     Nahua - Cierran vecinos de 16 comunidades de Chilapa la carretera a Hueycantenango; exigen seguridad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae9e2d53c3668e8f15fe030696e4f1df = L.circleMarker(
+                [17.505121, -99.0948058],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e6d8f4eabb7c481f536ede3ca8efb05);
+        
+    
+        var popup_652b52ee5a40466abac96774b780bdb1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5c47cfec4fafe2e5376902108f8492f8 = $(`<div id="html_5c47cfec4fafe2e5376902108f8492f8" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>DENUNCIA URGENTE: En estos momentos, cientos de familias están siendo bombardeadas y desplazadas por el grupo criminal Los Ardillos</strong><br>                 <small><strong>📌Lugar:</strong> Alcozacán, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahua</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 09/05/2026</small><br>                 <p style="font-size:11px;">                     Desde el Congreso Nacional Indígena denunciamos que nuestras compañeras y compañeros del Consejo Indígena y Popular de G...                 </p>                 <a href='https://radiozapatista.org/?p=54261' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_652b52ee5a40466abac96774b780bdb1.setContent(html_5c47cfec4fafe2e5376902108f8492f8);
+            
+        
+
+        circle_marker_ae9e2d53c3668e8f15fe030696e4f1df.bindPopup(popup_652b52ee5a40466abac96774b780bdb1)
+        ;
+
+        
+    
+    
+            circle_marker_ae9e2d53c3668e8f15fe030696e4f1df.bindTooltip(
+                `<div>
+                     Nahua - DENUNCIA URGENTE: En estos momentos, cientos de familias están siendo bombardeadas y desplazadas por el grupo criminal Los Ardillos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ed4ce7b67feaec8c54f4a407b0bc39a7 = L.circleMarker(
+                [19.8055295, -102.1107414],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e6d8f4eabb7c481f536ede3ca8efb05);
+        
+    
+        var popup_44b1e931bc91e60c29abfae210fec971 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cee16a32560e039a2618a9ca436b4666 = $(`<div id="html_cee16a32560e039a2618a9ca436b4666" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Continúa bloqueo carretero en la Zamora-Morelia tras ataque armado en Acachuén</strong><br>                 <small><strong>📌Lugar:</strong> Chilchota, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 10/05/2026</small><br>                 <p style="font-size:11px;">                     A cuatro días del ataque armado registrado en la comunidad indígena de Acachuén, municipio de Chilchota                 </p>                 <a href='https://oem.com.mx/elsoldezamora/local/continua-bloqueo-carretero-en-la-zamora-morelia-tras-ataque-armado-en-acachuen-29909423' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_44b1e931bc91e60c29abfae210fec971.setContent(html_cee16a32560e039a2618a9ca436b4666);
+            
+        
+
+        circle_marker_ed4ce7b67feaec8c54f4a407b0bc39a7.bindPopup(popup_44b1e931bc91e60c29abfae210fec971)
+        ;
+
+        
+    
+    
+            circle_marker_ed4ce7b67feaec8c54f4a407b0bc39a7.bindTooltip(
+                `<div>
+                     Purépecha - Continúa bloqueo carretero en la Zamora-Morelia tras ataque armado en Acachuén
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c1fbde2eda952fb76ae02e9f941d32e = L.circleMarker(
+                [17.4905531, -99.1322116],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e6d8f4eabb7c481f536ede3ca8efb05);
+        
+    
+        var popup_f524d92b761d46d6db6ce16e16502641 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0e234bc0fef325edbafe3d3d0b6386b0 = $(`<div id="html_0e234bc0fef325edbafe3d3d0b6386b0" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>CIPOG-EZ responsabiliza al Estado por ataques y desplazamiento forzado en Chilapa</strong><br>                 <small><strong>📌Lugar:</strong> Chilapa, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahua</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 10/05/2026</small><br>                 <p style="font-size:11px;">                     En medio de una crítica ola de violencia para las comunidades indígenas de la montaña en Guerrero                 </p>                 <a href='https://oem.com.mx/elsoldeacapulco/local/cipog-ez-responsabiliza-al-estado-por-ataques-y-desplazamiento-forzado-en-chilapa-29906798' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_f524d92b761d46d6db6ce16e16502641.setContent(html_0e234bc0fef325edbafe3d3d0b6386b0);
+            
+        
+
+        circle_marker_0c1fbde2eda952fb76ae02e9f941d32e.bindPopup(popup_f524d92b761d46d6db6ce16e16502641)
+        ;
+
+        
+    
+    
+            circle_marker_0c1fbde2eda952fb76ae02e9f941d32e.bindTooltip(
+                `<div>
+                     Nahua - CIPOG-EZ responsabiliza al Estado por ataques y desplazamiento forzado en Chilapa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2e6d8f4eabb7c481f536ede3ca8efb05.addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+        
+    
+            var layer_control_7653d9349d5c39c087846e6a9b6cddfe_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_218d13fd751e811bc0a33b226a95330a,
+                },
+                overlays :  {
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_7adb4396f2aa892c826be3c504434c17,
+                    "Religioso" : feature_group_6ee0916ba16ce00ecf14434c6c650031,
+                    "Pol\u00edtico" : feature_group_9f64211c6dbc27ce0df5cf11b9709b4d,
+                    "Medioambiental" : feature_group_0df1d94213f75dfef2f4399e9a6a90e1,
+                    "Electoral" : feature_group_c9ae46d4c804009d1776db0d8517793a,
+                    "Social" : feature_group_6f84c824c6c863930dc903154bce280a,
+                    "Agrario" : feature_group_5c3ce2f402779df2d04412cbb6af890c,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_d5176030403e5a49d9aa9fb564b0e525,
+                    "Crimen organizado" : feature_group_2e6d8f4eabb7c481f536ede3ca8efb05,
+                },
+            };
+            let layer_control_7653d9349d5c39c087846e6a9b6cddfe = L.control.layers(
+                layer_control_7653d9349d5c39c087846e6a9b6cddfe_layers.base_layers,
+                layer_control_7653d9349d5c39c087846e6a9b6cddfe_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_9492ee9345d78a9bfc26336d7beeab44);
+
+        
+    
+            map_9492ee9345d78a9bfc26336d7beeab44.fitBounds(
+                [[19.994722, -99.369444], [19.8458767, -102.0933206], [17.511111, -99.116111], [18.4949824, -97.2744704], [17.505121, -99.0948058], [24.7633, -107.6979734], [19.8055295, -102.1107414], [17.4905531, -99.1322116], [20.5813925, -87.1190365], [21.2435015, -98.7968696]],
+                {}
+            );
+        
+</script>
+</html>
